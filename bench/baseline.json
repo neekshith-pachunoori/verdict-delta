@@ -1,0 +1,949 @@
+{
+  "model": "Exact sentence baseline",
+  "metrics": {
+    "claims": 30,
+    "correct": 18,
+    "pairs": 15,
+    "both_correct": 4,
+    "raw_correct": 18,
+    "evidence_hits": 22,
+    "evidence_required": 22,
+    "decisive": 10,
+    "correct_citations": 10,
+    "unsupported_acceptances": 0,
+    "guarded": 0,
+    "invalid": 0
+  },
+  "cases": [
+    {
+      "edit": "horizon",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E3",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 24 hours, Coral reduced mean track error by 12% compared with Drift."
+        },
+        {
+          "id": "E4",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 72 hours, Coral increased mean track error by 6% compared with Drift."
+        },
+        {
+          "id": "E14",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Freezing the encoder reduced training time by 30%."
+        },
+        {
+          "id": "E8",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "The study found an association between image quality and track error."
+        },
+        {
+          "id": "E24",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the news subset, adding a reranker reduced recall."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "At 24 hours, Coral reduced mean track error by 12% compared with Drift.",
+          "verdict": "supported",
+          "evidence_id": "E3",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E3"
+        },
+        {
+          "claim": "At 72 hours, Coral reduced mean track error by 12% compared with Drift.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E4"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "number",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E14",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Freezing the encoder reduced training time by 30%."
+        },
+        {
+          "id": "E7",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "Missing ocean inputs were masked during training."
+        },
+        {
+          "id": "E19",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "All speakers in the test set were absent from training."
+        },
+        {
+          "id": "E24",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the news subset, adding a reranker reduced recall."
+        },
+        {
+          "id": "E3",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 24 hours, Coral reduced mean track error by 12% compared with Drift."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "Freezing the encoder reduced training time by 30%.",
+          "verdict": "supported",
+          "evidence_id": "E14",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E14"
+        },
+        {
+          "claim": "Freezing the encoder reduced training time by 13%.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E14"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "negation",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E9",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "Storms from the Atlantic were excluded from evaluation."
+        },
+        {
+          "id": "E2",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "The evaluation included 18 held-out storms from the North Indian Ocean."
+        },
+        {
+          "id": "E21",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The evaluation contained 800 questions."
+        },
+        {
+          "id": "E13",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "The evaluation used English and Hindi speech."
+        },
+        {
+          "id": "E18",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Performance on unseen microphones was not evaluated."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "Storms from the Atlantic were included in evaluation.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E9"
+        },
+        {
+          "claim": "Storms from the Atlantic were excluded from evaluation.",
+          "verdict": "supported",
+          "evidence_id": "E9",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E9"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "causation",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E8",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "The study found an association between image quality and track error."
+        },
+        {
+          "id": "E4",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 72 hours, Coral increased mean track error by 6% compared with Drift."
+        },
+        {
+          "id": "E3",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 24 hours, Coral reduced mean track error by 12% compared with Drift."
+        },
+        {
+          "id": "E6",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "The satellite branch used infrared imagery only."
+        },
+        {
+          "id": "E17",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Accuracy was reported at clip level only."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "Image quality was associated with track error.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E8"
+        },
+        {
+          "claim": "Image quality caused track error.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        }
+      ],
+      "changed": false
+    },
+    {
+      "edit": "scope",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E23",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the legal subset, adding a reranker improved recall."
+        },
+        {
+          "id": "E24",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the news subset, adding a reranker reduced recall."
+        },
+        {
+          "id": "E22",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The reranker increased median latency from 40 ms to 65 ms."
+        },
+        {
+          "id": "E19",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "All speakers in the test set were absent from training."
+        },
+        {
+          "id": "E28",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "All models ran on a single server."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "On the news subset, adding a reranker improved recall.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E24"
+        },
+        {
+          "claim": "On the legal subset, adding a reranker improved recall.",
+          "verdict": "supported",
+          "evidence_id": "E23",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E23"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "condition",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E15",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "On clean audio, the detector achieved an F1 score of 0.91."
+        },
+        {
+          "id": "E16",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "On noisy audio, the detector achieved an F1 score of 0.72."
+        },
+        {
+          "id": "E12",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "The detector processed mono speech at 16 kHz."
+        },
+        {
+          "id": "E11",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Synthetic splice detection experiment."
+        },
+        {
+          "id": "E25",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The retriever returned five passages per query."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "On noisy audio, the detector achieved an F1 score of 0.91.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E16"
+        },
+        {
+          "claim": "On clean audio, the detector achieved an F1 score of 0.91.",
+          "verdict": "supported",
+          "evidence_id": "E15",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E15"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "missing dataset",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E23",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the legal subset, adding a reranker improved recall."
+        },
+        {
+          "id": "E24",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the news subset, adding a reranker reduced recall."
+        },
+        {
+          "id": "E22",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The reranker increased median latency from 40 ms to 65 ms."
+        },
+        {
+          "id": "E14",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Freezing the encoder reduced training time by 30%."
+        },
+        {
+          "id": "E19",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "All speakers in the test set were absent from training."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "On the medical subset, adding a reranker improved recall.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        },
+        {
+          "claim": "On the medical subset, adding a reranker reduced recall.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        }
+      ],
+      "changed": false
+    },
+    {
+      "edit": "paraphrase",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E12",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "The detector processed mono speech at 16 kHz."
+        },
+        {
+          "id": "E13",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "The evaluation used English and Hindi speech."
+        },
+        {
+          "id": "E15",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "On clean audio, the detector achieved an F1 score of 0.91."
+        },
+        {
+          "id": "E16",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "On noisy audio, the detector achieved an F1 score of 0.72."
+        },
+        {
+          "id": "E5",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "Both systems used six-hourly observations."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "The detector processed mono speech at 16 kHz.",
+          "verdict": "supported",
+          "evidence_id": "E12",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E12"
+        },
+        {
+          "claim": "The detector used single-channel speech sampled at 16 kHz.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E12"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "direction",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E22",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The reranker increased median latency from 40 ms to 65 ms."
+        },
+        {
+          "id": "E23",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the legal subset, adding a reranker improved recall."
+        },
+        {
+          "id": "E24",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the news subset, adding a reranker reduced recall."
+        },
+        {
+          "id": "E4",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 72 hours, Coral increased mean track error by 6% compared with Drift."
+        },
+        {
+          "id": "E6",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "The satellite branch used infrared imagery only."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "The reranker increased median latency from 40 ms to 65 ms.",
+          "verdict": "supported",
+          "evidence_id": "E22",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E22"
+        },
+        {
+          "claim": "The reranker decreased median latency from 65 ms to 40 ms.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E22"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "unreported",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E15",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "On clean audio, the detector achieved an F1 score of 0.91."
+        },
+        {
+          "id": "E18",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Performance on unseen microphones was not evaluated."
+        },
+        {
+          "id": "E16",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "On noisy audio, the detector achieved an F1 score of 0.72."
+        },
+        {
+          "id": "E17",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Accuracy was reported at clip level only."
+        },
+        {
+          "id": "E12",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "The detector processed mono speech at 16 kHz."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "The detector achieved 80% accuracy on unseen microphones.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        },
+        {
+          "claim": "The detector achieved 90% accuracy on unseen microphones.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        }
+      ],
+      "changed": false
+    },
+    {
+      "edit": "unit",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E22",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The reranker increased median latency from 40 ms to 65 ms."
+        },
+        {
+          "id": "E4",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 72 hours, Coral increased mean track error by 6% compared with Drift."
+        },
+        {
+          "id": "E23",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the legal subset, adding a reranker improved recall."
+        },
+        {
+          "id": "E24",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "On the news subset, adding a reranker reduced recall."
+        },
+        {
+          "id": "E6",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "The satellite branch used infrared imagery only."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "The reranker increased median latency from 40 seconds to 65 seconds.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E22"
+        },
+        {
+          "claim": "The reranker increased median latency from 40 milliseconds to 65 milliseconds.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E22"
+        }
+      ],
+      "changed": false
+    },
+    {
+      "edit": "missing period",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E4",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 72 hours, Coral increased mean track error by 6% compared with Drift."
+        },
+        {
+          "id": "E3",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "At 24 hours, Coral reduced mean track error by 12% compared with Drift."
+        },
+        {
+          "id": "E8",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "The study found an association between image quality and track error."
+        },
+        {
+          "id": "E22",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The reranker increased median latency from 40 ms to 65 ms."
+        },
+        {
+          "id": "E5",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "Both systems used six-hourly observations."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "At 96 hours, Coral increased mean track error by 6% compared with Drift.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        },
+        {
+          "claim": "At 72 hours, Coral increased mean track error by 6% compared with Drift.",
+          "verdict": "supported",
+          "evidence_id": "E4",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E4"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "negation control",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E27",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The study did not report GPU memory usage."
+        },
+        {
+          "id": "E1",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "Synthetic cyclone hindcast study."
+        },
+        {
+          "id": "E8",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "The study found an association between image quality and track error."
+        },
+        {
+          "id": "E20",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "Synthetic document retrieval study."
+        },
+        {
+          "id": "E18",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Performance on unseen microphones was not evaluated."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "The study did not report GPU memory usage.",
+          "verdict": "supported",
+          "evidence_id": "E27",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E27"
+        },
+        {
+          "claim": "The study omitted GPU memory usage.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E27"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "population",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E2",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "The evaluation included 18 held-out storms from the North Indian Ocean."
+        },
+        {
+          "id": "E9",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "Storms from the Atlantic were excluded from evaluation."
+        },
+        {
+          "id": "E21",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The evaluation contained 800 questions."
+        },
+        {
+          "id": "E13",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "The evaluation used English and Hindi speech."
+        },
+        {
+          "id": "E18",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "Performance on unseen microphones was not evaluated."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "The evaluation included 18 held-out storms from the Atlantic.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "contradicted",
+          "gold_id": "E9"
+        },
+        {
+          "claim": "The evaluation included 18 held-out storms from the North Indian Ocean.",
+          "verdict": "supported",
+          "evidence_id": "E2",
+          "reason": "Exact sentence match.",
+          "guard": false,
+          "gold": "supported",
+          "gold_id": "E2"
+        }
+      ],
+      "changed": true
+    },
+    {
+      "edit": "unknown",
+      "engine": "baseline",
+      "model": "Exact sentence baseline",
+      "retriever": "fusion",
+      "prompt_version": "1.0",
+      "k": 5,
+      "pool_size": 28,
+      "evidence": [
+        {
+          "id": "E21",
+          "source": "3 · search.txt",
+          "page": 1,
+          "text": "The evaluation contained 800 questions."
+        },
+        {
+          "id": "E9",
+          "source": "1 · storm.txt",
+          "page": 2,
+          "text": "Storms from the Atlantic were excluded from evaluation."
+        },
+        {
+          "id": "E13",
+          "source": "2 · audio.txt",
+          "page": 1,
+          "text": "The evaluation used English and Hindi speech."
+        },
+        {
+          "id": "E2",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "The evaluation included 18 held-out storms from the North Indian Ocean."
+        },
+        {
+          "id": "E5",
+          "source": "1 · storm.txt",
+          "page": 1,
+          "text": "Both systems used six-hourly observations."
+        }
+      ],
+      "answers": [
+        {
+          "claim": "The evaluation contained 800 questions in Spanish.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        },
+        {
+          "claim": "The evaluation contained 800 questions in French.",
+          "verdict": "insufficient",
+          "evidence_id": "NONE",
+          "reason": "No exact match. This baseline cannot infer meaning.",
+          "guard": false,
+          "gold": "insufficient",
+          "gold_id": null
+        }
+      ],
+      "changed": false
+    }
+  ]
+}

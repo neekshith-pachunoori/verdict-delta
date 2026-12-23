@@ -1,0 +1,31 @@
+{
+  "split": "SciFact dev",
+  "archive_sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "documents": 5183,
+  "claims": 300,
+  "queries_with_gold_evidence": 188,
+  "bm25": {
+    "hit_counts": {
+      "1": 136,
+      "5": 165,
+      "10": 177
+    },
+    "MRR@10": 0.7928
+  },
+  "char": {
+    "hit_counts": {
+      "1": 85,
+      "5": 135,
+      "10": 146
+    },
+    "MRR@10": 0.56524
+  },
+  "fusion": {
+    "hit_counts": {
+      "1": 109,
+      "5": 159,
+      "10": 170
+    },
+    "MRR@10": 0.68898
+  }
+}

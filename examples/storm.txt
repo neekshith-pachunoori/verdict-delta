@@ -1,0 +1,2 @@
+Synthetic cyclone hindcast study. The evaluation included 18 held-out storms from the North Indian Ocean. At 24 hours, Coral reduced mean track error by 12% compared with Drift. At 72 hours, Coral increased mean track error by 6% compared with Drift. Both systems used six-hourly observations.
+The satellite branch used infrared imagery only. Missing ocean inputs were masked during training. The study found an association between image quality and track error. Storms from the Atlantic were excluded from evaluation. The authors did not measure operational warning outcomes.

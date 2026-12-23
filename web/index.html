@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerdictDelta · Evidence lab</title>
+<link rel="stylesheet" href="/styles.css">
+<header><div class="wrap bar"><b class="brand"><i aria-hidden="true">Δ</i>VerdictDelta</b>
+<nav><button id="saved" class="active">Saved run</button><button id="fresh">New audit</button></nav>
+<a href="/docs" target="_blank" rel="noopener">API docs ↗</a></div></header>
+<main class="wrap">
+<section id="intro"><small class="kicker">RESEARCH EVIDENCE LAB</small>
+<h1>What changes the verdict?</h1>
+<p>Compare two versions of a claim against the same evidence.</p></section>
+<section id="compose" hidden>
+<form id="form">
+<div class="columns">
+<div><label for="source">Source material</label><textarea id="source" name="text" rows="8" placeholder="Paste text or attach up to five documents…" maxlength="150000"></textarea>
+<input type="file" id="files" multiple accept=".txt,.md,.pdf"><p class="hint">Text PDF, TXT or Markdown · 8 MB per file. Clear the example before using your own material.</p>
+<div class="row"><button id="sample" type="button">Load cyclone example</button><button id="clear" type="button">Clear</button></div></div>
+<div><label for="claim">Original claim</label><textarea required id="claim" name="claim" rows="3" maxlength="500" placeholder="One testable sentence"></textarea>
+<label for="variant">Edited claim · optional</label><textarea name="variant" id="variant" rows="3" maxlength="500" placeholder="Change one detail or paraphrase the claim"></textarea>
+<div class="row"><label>Engine<select id="engine" name="engine"></select></label>
+<label>Retrieval<select name="method"><option value="bm25">BM25</option><option value="char">Character trigrams</option><option value="fusion">Rank fusion</option></select></label></div>
+<label class="check"><input type="checkbox" id="checks" checked> Check exact wording and point estimates</label>
+<button class="primary" id="run">Run audit →</button></div></div>
+</form></section>
+<div id="replay"><div class="row"><label for="probe">Saved experiment</label><select id="probe"></select><select id="record" aria-label="Saved model and retrieval method"><option value="fusion">1.5B · Fusion</option><option value="bm25">1.5B · BM25</option><option value="small">0.5B · Fusion</option></select><button id="edit">Edit this pair</button></div>
+<p class="hint" id="provenance"></p></div>
+<p id="status" role="status"></p>
+<section id="results" hidden>
+<div class="summary row"><h2 id="change"></h2><button id="export">Download JSON ↓</button></div>
+<div class="columns" id="answers"></div>
+<div class="row sub"><h2>Shared evidence</h2><span id="meta"></span></div>
+<div id="ledger"></div>
+<p class="hint">Verify the source before citing. Matching a passage ID does not guarantee a correct interpretation.</p>
+</section>
+</main>
+<script src="/app.js"></script>
+</html>

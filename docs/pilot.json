@@ -1,0 +1,131 @@
+{
+  "split": "SciFact dev, one supplied gold rationale per claim",
+  "archive_sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "prompt": "1.0",
+  "correct": 8,
+  "raw_correct": 9,
+  "count": 12,
+  "predictions": [
+    {
+      "claim_id": 636,
+      "doc_id": "24294572",
+      "sentence_index": 4,
+      "gold": "supported",
+      "raw_verdict": "supported",
+      "verdict": "insufficient",
+      "guard": true,
+      "invalid": false
+    },
+    {
+      "claim_id": 327,
+      "doc_id": "17997584",
+      "sentence_index": 2,
+      "gold": "supported",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 51,
+      "doc_id": "45638119",
+      "sentence_index": 4,
+      "gold": "contradicted",
+      "raw_verdict": "contradicted",
+      "verdict": "contradicted",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 1110,
+      "doc_id": "13770184",
+      "sentence_index": 13,
+      "gold": "contradicted",
+      "raw_verdict": "contradicted",
+      "verdict": "contradicted",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 549,
+      "doc_id": "9433958",
+      "sentence_index": 3,
+      "gold": "supported",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 431,
+      "doc_id": "28937856",
+      "sentence_index": 5,
+      "gold": "supported",
+      "raw_verdict": "contradicted",
+      "verdict": "contradicted",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 743,
+      "doc_id": "32159283",
+      "sentence_index": 8,
+      "gold": "contradicted",
+      "raw_verdict": "contradicted",
+      "verdict": "contradicted",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 216,
+      "doc_id": "21366394",
+      "sentence_index": 4,
+      "gold": "contradicted",
+      "raw_verdict": "contradicted",
+      "verdict": "contradicted",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 501,
+      "doc_id": "17930286",
+      "sentence_index": 12,
+      "gold": "supported",
+      "raw_verdict": "contradicted",
+      "verdict": "contradicted",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 859,
+      "doc_id": "1982286",
+      "sentence_index": 3,
+      "gold": "contradicted",
+      "raw_verdict": "contradicted",
+      "verdict": "contradicted",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 385,
+      "doc_id": "9955779",
+      "sentence_index": 4,
+      "gold": "supported",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "guard": false,
+      "invalid": false
+    },
+    {
+      "claim_id": 847,
+      "doc_id": "16787954",
+      "sentence_index": 2,
+      "gold": "contradicted",
+      "raw_verdict": "supported",
+      "verdict": "supported",
+      "guard": false,
+      "invalid": false
+    }
+  ]
+}
