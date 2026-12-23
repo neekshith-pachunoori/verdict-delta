@@ -1,0 +1,11 @@
+.venv/
+.env*
+*.gguf
+__pycache__/
+*.py[cod]
+*.pdf
+.DS_Store
+runs/
+.pytest_cache/
+.ruff_cache/
+data.tar.gz
