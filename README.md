@@ -1,55 +1,52 @@
 # VerdictDelta
 
-VerdictDelta checks a claim against a research paper. You can edit the claim and see how a local language model judges both versions using the same passages.
+VerdictDelta checks whether a research paper supports a claim. Give it a PDF and a sentence, then change one detail in the sentence. A local language model checks both versions against the same passages and shows which page it used for each decision.
 
-In one of the examples, reranking helped a search system find a larger share of relevant legal documents but a smaller share of relevant news articles. Swapping *news* for *legal* changes whether the paper supports the claim.
+For example, one of the demo studies reports that reranking improved recall for legal documents and reduced it for news articles. Qwen picked up on that difference. When asked about medical documents, though, it said the claim was false. The study never mentioned medical documents.
 
-![Qwen marks the claim about news as contradicted and the claim about legal documents as supported.](docs/verdict-delta.svg)
+That last case is why the app shows the source text alongside each verdict. You can see for yourself whether the paper contradicts the claim or simply leaves the question open.
 
-Now try *medical* instead. The study says nothing about medical documents. Qwen still called the claim false. That gap between “the paper disagrees” and “the paper doesn’t say” is one of the main things this project tests.
+## Try the demo
 
-## Try it without installing anything
+[Download the project ZIP](https://github.com/neekshith-pachunoori/verdict-delta/archive/refs/heads/main.zip), extract it, and open `docs/demo.html` in a browser. Choose **Scope** and **Missing dataset** to see the examples above.
 
-Download the repository using **Code → Download ZIP**, unzip it, and open [docs/demo.html](docs/demo.html) in your browser. Start with **Scope**, then switch to **Missing dataset** to see the example above. **Paraphrase** shows what happens when the wording changes but the meaning stays the same.
+The demo works offline and replays 45 recorded comparisons across three configurations. To [check your own paper](#run-locally), you’ll need Python 3.12 and a local model.
 
-The demo replays 45 recorded comparisons. It uses 15 hand-written pairs of claims about three fictional studies, each run through three model and retrieval setups. To check your own paper, [run the app locally](#run-locally).
+## How it works
 
-## Why use the same passages?
+Changing one word can change which paragraph a search returns. That makes it hard to tell whether the model reacted to the edit or just read a different part of the paper.
 
-If you search separately for each version, changing a word can bring back a different paragraph. Then it’s hard to tell why the verdict changed.
+VerdictDelta [searches for both claims](delta/retrieve.py) and combines the rankings into a shared list of up to five passages. It uses BM25 by default. You can also try character trigrams or combine both methods with reciprocal rank fusion.
 
-VerdictDelta [searches for both versions](delta/retrieve.py) and combines the rankings into one list of up to five passages. It keeps the page numbers so you can read the surrounding text. BM25 is the default. You can also try character trigrams or combine the two methods with reciprocal rank fusion.
+The app sends [two independent requests](delta/judge.py) to the model. Each includes one claim and the same passages in the same order. The model chooses *supported*, *contradicted*, or *insufficient evidence*.
 
-The model gets [two separate requests](delta/judge.py). Each contains one claim and the same passages in the same order. Neither request includes the other answer. The model can return **supported**, **contradicted**, or **insufficient evidence**.
+If the model cites a passage that doesn’t contain a number it claims to have verified, the app marks the evidence as insufficient. You can inspect the original response and see whether any [additional checks](delta/checks.py) changed the verdict.
 
-You can inspect the cited sentence and the original model output side by side. For example, if the model says a paper supports a 12% improvement but the cited sentence never mentions 12%, the app flags the answer as insufficient. [Optional checks](delta/checks.py) also catch exact matches and some cases where only the reported value differs.
+## Results
 
-## What the tests showed
+I tested [15 pairs of claims](bench/cases.py) written for three fictional studies. Some edits change the meaning. Others just rephrase the original claim. A pair counts as correct only when the system gets both versions right.
 
-On the [15 claim pairs](bench/cases.py), Qwen2.5 1.5B with rank fusion and checks got **21 of 30 claims right**. A tougher way to score the same run is to count a pair only when both answers are right.
-
-| Method | Pairs correct out of 15 |
+| Method | Correct pairs |
 |---|---:|
-| Exact sentence matching | 4 |
-| Exact matching with numeric checks | 6 |
-| Qwen2.5 1.5B with citation and number validation | 6 |
-| Qwen2.5 1.5B with the optional checks enabled | 9 |
+| Exact sentence matching | 4/15 |
+| Exact matching with numeric checks | 6/15 |
+| Qwen2.5 1.5B with citation and number validation | 6/15 |
+| Qwen2.5 1.5B with all checks enabled | 9/15 |
 
-The last setup missed all eight claims where the right answer was *insufficient evidence*. It called every one of them a contradiction. You can inspect the [model predictions](bench/qwen.json) and [baseline results](bench/baseline.json) for each pair.
+With rank fusion and all checks enabled, Qwen got **21 of 30 individual claims right**. Eight of the nine mistakes came from the same problem as the medical documents example. The model treated missing evidence as a contradiction.
 
-The [SciFact](https://github.com/allenai/scifact) experiments look at two separate tasks.
+I also ran two separate tests on [SciFact](https://github.com/allenai/scifact).
 
-- **Finding the paper.** BM25 searched 5,183 abstracts. For 165 of the 188 development claims with annotated evidence (87.8%), at least one relevant paper appeared in the [top five results](docs/scifact.json).
-- **Reading the evidence.** In a [12-claim pilot](docs/pilot.json), Qwen received the annotated sentence directly. After validation, it reached **66.7% accuracy (8/12)** and **83.3% contradiction recall (5/6)**. With just six claims per class, one answer makes a big difference.
+- **Retrieval.** BM25 searched 5,183 abstracts and found an annotated paper in the top five for [165 of 188 claims](docs/scifact.json) (87.8%).
+- **Verification.** In a [small pilot](docs/pilot.json), Qwen received the annotated sentence directly. After validation, it achieved **66.7% accuracy (8/12)** and **83.3% contradiction recall (5/6)**. With only six examples per class, one mistake makes a big difference.
 
-The [evaluation notes](docs/evaluation.md) explain how the claims were selected and walk through a citation error. The [research notes](docs/research.md) cover the papers behind the design.
+The [evaluation notes](docs/evaluation.md) explain the scoring and walk through a failed prediction. The [research notes](docs/research.md) cover the papers that informed the design.
 
 ## Run locally
 
-Use Python 3.12 and run the commands from the project folder. On Windows, you can double-click `start.cmd` to set up the environment and start the server.
+From the project folder, follow the steps for your operating system. On Windows, you can double-click `start.cmd` instead of running the PowerShell commands.
 
-<details>
-<summary>Windows PowerShell setup</summary>
+### Windows
 
 ```powershell
 py -3.12 -m venv .venv
@@ -57,10 +54,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn delta.api:app --host 127.0.0.1 --port 8000
 ```
 
-</details>
-
-<details>
-<summary>Linux or macOS setup</summary>
+### Linux or macOS
 
 ```bash
 python3.12 -m venv .venv
@@ -69,18 +63,13 @@ python -m pip install -r requirements.txt
 python -m uvicorn delta.api:app --host 127.0.0.1 --port 8000
 ```
 
-</details>
+Open [localhost:8000](http://127.0.0.1:8000) and select **New audit**. You can try **Exact sentence baseline** without installing a model. The [API docs](http://127.0.0.1:8000/docs) are available while the server is running.
 
-Open http://127.0.0.1:8000 and select **New audit**. Upload a paper, paste a passage, or load the example. If you don’t have a model installed yet, choose **Exact sentence baseline** to try the search. The [API docs](http://127.0.0.1:8000/docs) are available while the server is running.
+### Local models
 
-### Use a local model
+To use [Ollama](https://ollama.com/download), start the service, run `ollama pull qwen2.5:7b`, and select Ollama in the app. Set `DELTA_MODEL` before starting the server if you want to use a different model.
 
-For **Ollama**, [install and start Ollama](https://ollama.com/download), run `ollama pull qwen2.5:7b`, then select Ollama in the app. To use a different model, set `DELTA_MODEL` before starting the app. The [adapter](delta/judge.py) connects to the local [structured output API](https://docs.ollama.com/capabilities/structured-outputs) on port 11434.
-
-<details>
-<summary>Use the same GGUF model as the recorded 1.5B runs</summary>
-
-Download [Qwen2.5 1.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf). After setting up the virtual environment, stop the server with Ctrl+C. In PowerShell, adjust the download path if needed and restart the app.
+The recorded 1.5B runs used [Qwen2.5 1.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf) with llama.cpp. To reproduce them on Windows, download the model, stop the server with Ctrl+C, and run the following in PowerShell. Adjust the path if you saved the file elsewhere.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu --only-binary=llama-cpp-python
@@ -88,13 +77,13 @@ $env:DELTA_GGUF = "$HOME\Downloads\qwen2.5-1.5b-instruct-q4_k_m.gguf"
 .\.venv\Scripts\python.exe -m uvicorn delta.api:app --host 127.0.0.1 --port 8000
 ```
 
-The GGUF adapter expects Qwen2.5 Instruct with ChatML. If a compatible CPU wheel is unavailable, follow the [llama-cpp-python installation instructions](https://github.com/abetlen/llama-cpp-python).
-
-</details>
+The GGUF adapter expects Qwen2.5 Instruct with ChatML. If a compatible CPU wheel is unavailable, see the [llama-cpp-python installation guide](https://github.com/abetlen/llama-cpp-python).
 
 ## Reproduce the results
 
-Run these commands with the virtual environment’s Python. On Windows, use `.\.venv\Scripts\python.exe` in place of `python` if the environment isn’t active.
+Use the virtual environment’s Python. On Windows, replace `python` with `.\.venv\Scripts\python.exe` if the environment isn’t active.
+
+These commands run the tests, evaluate the baseline, compare the saved runs, and rebuild the offline demo.
 
 ```bash
 python -m unittest discover -v
@@ -103,19 +92,17 @@ python -m bench.compare
 python -m bench.demo
 ```
 
-The commands above work offline. To rerun the retrieval benchmark, use the first command below. It downloads SciFact. The second runs the paired tests with your local GGUF model.
+To download SciFact and rerun the retrieval benchmark, use the first command below. The second runs the paired tests with your configured GGUF model and rank fusion.
 
 ```bash
 python -m bench.scifact --out runs/scifact.json
-python -m bench.run --engine gguf --method bm25 --out runs/my-report.json
+python -m bench.run --engine gguf --method fusion --out runs/my-report.json
 ```
 
-See the [pilot instructions](docs/evaluation.md#4-can-the-model-judge-a-claim-when-the-relevant-sentence-is-supplied) to rerun the 12 SciFact claims.
+For the 12-claim SciFact experiment, follow the [pilot instructions](docs/evaluation.md#4-can-the-model-judge-a-claim-when-the-relevant-sentence-is-supplied).
 
-## Before you upload a paper
+## Limitations
 
-Use trusted documents with selectable text. The app accepts up to five files of 8 MB each, with a limit of 80 pages per PDF and 600,000 extracted characters in total. It can’t read scanned pages or charts, and tables sometimes get split into fragments.
+Use PDFs with selectable text. The app can’t read scanned pages or charts, and tables can break into fragments. Each verdict relies on one passage, so check the surrounding paragraphs for qualifications. The number check doesn’t convert units.
 
-Check the cited page before relying on a verdict. The model has to justify its answer with a single passage, so it can miss a qualification in another paragraph. The number check doesn’t convert units.
-
-For private papers, keep the server on localhost and use a locally installed model. The app has no database, though the web framework may temporarily store uploads on disk. Exported reports include filenames and excerpts.
+You can upload up to five files of 8 MB each, with a limit of 80 pages per PDF and 600,000 extracted characters in total. For private papers, keep the server on localhost and use a locally installed model. The web framework may temporarily store uploads, and exported reports contain filenames and excerpts.
